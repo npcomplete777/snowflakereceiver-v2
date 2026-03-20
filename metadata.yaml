@@ -1,0 +1,208 @@
+type: snowflake
+
+status:
+  class: receiver
+  stability:
+    alpha: [metrics]
+  distributions: []
+  codeowners:
+    active: [npcomplete777]
+
+resource_attributes:
+  db.system.name:
+    description: The database management system (DBMS) product as identified by the client instrumentation.
+    type: string
+    enabled: true
+    enum: [snowflake]
+
+attributes:
+  warehouse:
+    description: Snowflake warehouse name.
+    type: string
+  execution_status:
+    description: Query execution status (e.g., SUCCESS, FAIL, INCIDENT).
+    type: string
+  database:
+    description: Database name.
+    type: string
+  schema:
+    description: Schema name.
+    type: string
+  table:
+    description: Table name.
+    type: string
+  login_status:
+    description: Login status (SUCCESS or FAILED_LOGIN).
+    type: string
+  client_type:
+    description: Client type used for login (e.g., SNOWFLAKE_UI, JDBC_DRIVER).
+    type: string
+  pipe_name:
+    description: Snowpipe name.
+    type: string
+
+metrics:
+  snowflake.query.count:
+    enabled: true
+    description: Number of queries executed in the lookback window.
+    unit: "{queries}"
+    gauge:
+      value_type: int
+    attributes: [warehouse, execution_status]
+
+  snowflake.query.execution_time.total:
+    enabled: true
+    description: Total query execution time in the lookback window.
+    unit: s
+    gauge:
+      value_type: double
+    attributes: [warehouse, execution_status]
+
+  snowflake.query.bytes_scanned.total:
+    enabled: true
+    description: Total bytes scanned by queries in the lookback window.
+    unit: By
+    gauge:
+      value_type: int
+    attributes: [warehouse]
+
+  snowflake.query.rows_produced.total:
+    enabled: true
+    description: Total rows produced by queries in the lookback window.
+    unit: "{rows}"
+    gauge:
+      value_type: int
+    attributes: [warehouse]
+
+  snowflake.query.compilation_time.total:
+    enabled: true
+    description: Total query compilation time in the lookback window.
+    unit: s
+    gauge:
+      value_type: double
+    attributes: [warehouse]
+
+  snowflake.query.queued_overload_time.total:
+    enabled: true
+    description: Total time queries spent queued due to warehouse overload.
+    unit: s
+    gauge:
+      value_type: double
+    attributes: [warehouse]
+
+  snowflake.query.blocked_time.total:
+    enabled: true
+    description: Total time queries were blocked in the lookback window.
+    unit: s
+    gauge:
+      value_type: double
+    attributes: [warehouse]
+
+  snowflake.warehouse.credits.used:
+    enabled: true
+    description: Total credits consumed by a warehouse in the lookback window.
+    unit: "{credits}"
+    gauge:
+      value_type: double
+    attributes: [warehouse]
+
+  snowflake.warehouse.credits.cloud_services:
+    enabled: true
+    description: Cloud services credits consumed by a warehouse in the lookback window.
+    unit: "{credits}"
+    gauge:
+      value_type: double
+    attributes: [warehouse]
+
+  snowflake.storage.bytes:
+    enabled: true
+    description: Total storage used by the account.
+    unit: By
+    gauge:
+      value_type: int
+
+  snowflake.storage.stage_bytes:
+    enabled: true
+    description: Total stage storage used by the account.
+    unit: By
+    gauge:
+      value_type: int
+
+  snowflake.storage.failsafe_bytes:
+    enabled: true
+    description: Total failsafe storage used by the account.
+    unit: By
+    gauge:
+      value_type: int
+
+  snowflake.database.storage.bytes:
+    enabled: true
+    description: Average storage used by a database.
+    unit: By
+    gauge:
+      value_type: double
+    attributes: [database]
+
+  snowflake.database.failsafe.bytes:
+    enabled: true
+    description: Average failsafe storage used by a database.
+    unit: By
+    gauge:
+      value_type: double
+    attributes: [database]
+
+  snowflake.logins.total:
+    enabled: true
+    description: Number of login attempts in the lookback window.
+    unit: "{logins}"
+    gauge:
+      value_type: int
+    attributes: [login_status, client_type]
+
+  snowflake.warehouse.query.active.avg:
+    enabled: true
+    description: Average number of running queries on a warehouse in the lookback window.
+    unit: "{queries}"
+    gauge:
+      value_type: double
+    attributes: [warehouse]
+
+  snowflake.warehouse.query.queued.avg:
+    enabled: true
+    description: Average number of queued queries on a warehouse in the lookback window.
+    unit: "{queries}"
+    gauge:
+      value_type: double
+    attributes: [warehouse]
+
+  snowflake.warehouse.query.blocked.avg:
+    enabled: true
+    description: Average number of blocked queries on a warehouse in the lookback window.
+    unit: "{queries}"
+    gauge:
+      value_type: double
+    attributes: [warehouse]
+
+  snowflake.auto_clustering.credits.used:
+    enabled: false
+    description: Auto-clustering credits consumed. Not all accounts use auto-clustering.
+    unit: "{credits}"
+    gauge:
+      value_type: double
+    attributes: [database, schema, table]
+
+  snowflake.pipe.credits.used:
+    enabled: false
+    description: Snowpipe credits consumed. Not all accounts use Snowpipe.
+    unit: "{credits}"
+    gauge:
+      value_type: double
+    attributes: [pipe_name]
+
+tests:
+  config:
+    account: "testaccount"
+    username: "testuser"
+    password: "testpassword"
+    warehouse: "COMPUTE_WH"
+  skip_lifecycle: true

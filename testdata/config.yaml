@@ -1,0 +1,24 @@
+snowflake:
+  account: "xy12345.us-east-1"
+  username: "otel_user"
+  password: "secret"
+  warehouse: "COMPUTE_WH"
+  collection_interval: 5m
+  query_timeout: 60s
+  metrics_lookback: 2h
+snowflake/all:
+  account: "xy12345.us-east-1"
+  username: "otel_user"
+  password: "secret"
+  warehouse: "COMPUTE_WH"
+  database: "SNOWFLAKE"
+  schema: "ACCOUNT_USAGE"
+  role: "SYSADMIN"
+  collection_interval: 10m
+  query_timeout: 120s
+  metrics_lookback: 4h
+  metrics:
+    snowflake.auto_clustering.credits.used:
+      enabled: true
+    snowflake.pipe.credits.used:
+      enabled: true
